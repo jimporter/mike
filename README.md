@@ -395,6 +395,10 @@ To see some examples of how to work with this, check the
 
 This project is licensed under the [BSD 3-clause license](LICENSE).
 
+## AI Contribution Guidelines
+
+Don't.
+
 [pypi-image]: https://img.shields.io/pypi/v/mike.svg
 [pypi-link]: https://pypi.python.org/pypi/mike
 [ci-image]: https://github.com/jimporter/mike/actions/workflows/build.yml/badge.svg
