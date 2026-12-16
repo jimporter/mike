@@ -1,4 +1,5 @@
 import os
+import posixpath
 import sys
 from urllib.parse import urljoin
 from mkdocs.config import config_options as opts
@@ -63,14 +64,21 @@ class MikePlugin(BasePlugin):
             return files
 
         for path, prop in [('css', 'css'), ('js', 'javascript')]:
-            cfg_value = self.config[prop + '_dir']
+            cfg_value = self.config[prop + '_dir'].replace('\\', '/')
             srcdir = os.path.join(theme_dir, path)
-            destdir = os.path.join(config['site_dir'], cfg_value)
+            destdir = os.path.normpath(
+                os.path.join(config['site_dir'], *cfg_value.split('/'))
+            )
 
             extra_kind = 'extra_' + prop
-            norm_extras = [os.path.normpath(i) for i in config[extra_kind]]
+            norm_extras = [
+                posixpath.normpath(os.fspath(i).replace('\\', '/'))
+                for i in config[extra_kind]
+            ]
             for f in os.listdir(srcdir):
-                relative_dest = os.path.join(cfg_value, f)
+                relative_dest = posixpath.normpath(
+                    posixpath.join(cfg_value, f)
+                )
                 if relative_dest in norm_extras:
                     raise PluginError('{!r} is already included in {!r}'
                                       .format(relative_dest, extra_kind))

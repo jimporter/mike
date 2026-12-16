@@ -74,6 +74,19 @@ class TestMkdocsPluginOnFiles(PluginTest):
         files = self.make_plugin().on_files([], cfg)
         self.assertEqual([i.src_path for i in files],
                          ['version-select.css', 'version-select.js'])
+        self.assertEqual(cfg['extra_css'], ['css/version-select.css'])
+        self.assertEqual(cfg['extra_javascript'], ['js/version-select.js'])
+
+    def test_custom_dirs(self):
+        cfg = self.make_config('mkdocs')
+        files = self.make_plugin(
+            css_dir='assets/css/', javascript_dir=r'assets\js'
+        ).on_files([], cfg)
+        self.assertEqual([i.src_path for i in files],
+                         ['version-select.css', 'version-select.js'])
+        self.assertEqual(cfg['extra_css'], ['assets/css/version-select.css'])
+        self.assertEqual(cfg['extra_javascript'],
+                         ['assets/js/version-select.js'])
 
     def test_unrecognized_theme(self):
         cfg = self.make_config('unrecognized')
@@ -82,6 +95,10 @@ class TestMkdocsPluginOnFiles(PluginTest):
 
     def test_duplicate_files(self):
         cfg = self.make_config('mkdocs', ['css/version-select.css'])
+        with self.assertRaises(mkdocs_plugin.PluginError):
+            self.make_plugin().on_files([], cfg)
+
+        cfg = self.make_config('mkdocs', [], [r'js\version-select.js'])
         with self.assertRaises(mkdocs_plugin.PluginError):
             self.make_plugin().on_files([], cfg)
 
