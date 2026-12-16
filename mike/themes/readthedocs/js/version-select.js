@@ -46,7 +46,9 @@ window.addEventListener("DOMContentLoaded", function() {
     return select;
   }
 
-  fetch(ABS_BASE_URL + "../versions.json").then((response) => {
+  fetch(ABS_BASE_URL + "../versions.json", {
+    cache: "no-cache"
+  }).then((response) => {
     return response.json();
   }).then((versions) => {
     var realVersion = versions.find(function(i) {
